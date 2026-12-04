@@ -1,17 +1,20 @@
-# StreamPulse Android starter
+# StreamPulse Android — Native UI
 
-این پروژه یک اپ اندروید ساده با WebView برای باز کردن سایت StreamPulse است. ورود فعلی از صفحه وب انجام می‌شود و نشست/cookie وب در WebView نگه‌داری می‌شود.
+This project is a native Android implementation of the StreamPulse home screen. It uses Android Java Views and local drawable assets; it does not load the StreamPulse website in a WebView.
 
-## ساخت APK رایگان با GitHub Actions
+## Build
 
-1. ZIP را استخراج کنید.
-2. داخل مخزن GitHub، از **Add file → Upload files** تمام فایل‌ها و پوشه‌های استخراج‌شده را آپلود کنید؛ فایل‌های پروژه باید در ریشه مخزن باشند، نه اینکه فقط ZIP آپلود شده باشد.
-3. Commit changes را بزنید.
-4. به تب **Actions** بروید و workflow با نام **Build StreamPulse APK** را باز کنید.
-5. روی **Run workflow** بزنید (یا بعد از push، اجرای خودکار را باز کنید).
-6. وقتی اجرا سبز شد، پایین صفحه همان اجرا بخش **Artifacts** را باز کنید و `streampulse-android-apk` را دانلود کنید.
-7. ZIP مربوط به Artifact را استخراج کنید؛ فایل `app-debug.apk` را روی گوشی نصب کنید. ممکن است Android اجازه نصب از این منبع را بخواهد.
+```bash
+gradle assembleDebug
+```
 
-## نکته
+APK output:
 
-این starter فعلاً سایت را داخل اپ باز می‌کند؛ ورود اختصاصی با ایمیل و رمز پنل و handoff نشست امن باید در بک‌اند/صفحه پنل پیاده‌سازی و تست شود. این ZIP به‌تنهایی آن قابلیت جدید را اضافه نمی‌کند.
+`app/build/outputs/apk/debug/app-debug.apk`
+
+## Current scope
+
+- Persian RTL native home dashboard.
+- Live stream feature card, summary cards, top streamer cards, community banner, news card, and bottom navigation.
+- Sample names, counts, and stream details are currently local preview content. They are not connected to the live StreamPulse API yet.
+- Non-home navigation tabs currently show a placeholder toast until their native screens and API integrations are implemented.
